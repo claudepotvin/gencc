@@ -1,7 +1,7 @@
 
 <!DOCTYPE html>
 <!-- GÉNÉRATEUR D'ATTRIBUTION DE LICENCES CREATIVE COMMONS ET GÉNÉRATEUR DE CITATIONS APA
-v beta-d - 2026.03.17
+v beta-f - 2026.12.05
 Copyright (C) 2026 Claude Potvin (https://www.linkedin.com/in/claude-potvin-b506a471/)
 # Assistance à la programmation réalisée avec un robot conversationnel (Microsoft Copilot)
 Lien fonctionnel : https://claudepotvin.github.io/gencc/
@@ -75,6 +75,9 @@ Note pour les francophones : Pour des raisons légales, cette licence n'est pour
 .panel { border: 0px solid var(--border); padding: 0 18px; }
 
   h1 { font-size: 1.4rem; margin: 0 0 12px; }
+  .page-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+  .page-header h1 { margin: 0 0 12px; }
+  .page-header .header-link { margin-left: auto; text-align: right; }
   h2 { margin: 0 0 10px; font-size: 1.1rem; letter-spacing: 0.02em; }
   .title-out { margin-top: 6px; font-weight: bold; font-size: 1rem; display: none; }/* caché au départ */
   label { display:block; margin-top: 10px; font-weight: 600; }
@@ -1308,7 +1311,12 @@ function openTab(LeTab, btn) {
 <!--**************************BODY************************************-->
 <body>
  
-  <h1>Générateur d'attribution et de citation d'une &#339;uvre</h1>
+  <div class="page-header">
+    <h1>Générateur d'attribution et de citation d'une &#339;uvre</h1>
+    <span class="header-link">Aussi disponible : <br>
+      <a href="https://claudepotvin.github.io/selectcc/" target="_blank" rel="noopener noreferrer">Sélecteur de licences Creative Commons</a>
+    </span>
+  </div>
 
  <div class="bloc-type"> 
 <!-- <div style="display: flex; justify-content: space-between; align-items: center;"></div>    
@@ -1775,10 +1783,10 @@ document.getElementById("dateEvenement").addEventListener("change", function () 
             <span id="Attrib3"><span id="AdjustOutPrez" class="quote"><br> / <strong>Ajustements effectués : </strong><span id="AdjustOut" class="quote"></span></span></span>
             <span id="Attrib4"><span id="AdaptOutPrez" class="quote"><br> / <strong>Adaptations effectuées : </strong><span id="AdaptOut" class="quote"></span></span></span>
             <!-- <span id="Attrib3"><br> / <strong>Ajustementss effectuées : </strong><span id="AdjustOut" class="quote">test    </span></span> -->
-    </td>
+          </td>
   </tr>
 </table>
-
+<span id="Note_irrevoc"><strong>Attention : Une fois apposée sur une oeuvre, l'attribution est irrévocable </strong>(on ne peut la changer par la suite)</span>
 
 
                 
