@@ -1,7 +1,7 @@
 
 <!DOCTYPE html>
 <!-- GÉNÉRATEUR D'ATTRIBUTION DE LICENCES CREATIVE COMMONS ET GÉNÉRATEUR DE CITATIONS APA
-v beta-f - 2026.12.05
+v beta-g - 2026.12.06
 Copyright (C) 2026 Claude Potvin (https://www.linkedin.com/in/claude-potvin-b506a471/)
 # Assistance à la programmation réalisée avec un robot conversationnel (Microsoft Copilot)
 Lien fonctionnel : https://claudepotvin.github.io/gencc/
@@ -58,18 +58,9 @@ Note pour les francophones : Pour des raisons légales, cette licence n'est pour
 
 .container {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   position: relative;
   border-top: 2px solid #0078D7;
-}
-
-.container::before {
-  content: "";
-  position: absolute;
-  top: 2px;   /* démarre sous la ligne horizontale */
-  bottom: 0;
-  left: 50%;
-  border-left: 1px solid #0078D7;
 }
 
 .panel { border: 0px solid var(--border); padding: 0 18px; }
@@ -181,6 +172,7 @@ input[type="number"] {
   }
   #boutons,#remplir, #generer {
   display: none; /* caché au départ */
+  }
 
  table { border-collapse: collapse; margin-bottom: 1em; width: 100%; }
   th, td { border: 1px solid #ccc; padding: 6px; text-align: center; table-layout: auto;}
@@ -228,7 +220,45 @@ th:nth-child(4) {
     width: 80px;   /* ou 60px selon ton goût */
 }
 
+.table-auteurs {
+  width: 100%;
+  table-layout: fixed;
+}
 
+.table-auteurs th,
+.table-auteurs td {
+  overflow-wrap: anywhere;
+}
+
+.table-auteurs th:nth-child(1),
+.table-auteurs td:nth-child(1),
+.table-auteurs th:nth-child(2),
+.table-auteurs td:nth-child(2) {
+  width: 34%;
+}
+
+.table-auteurs th:nth-child(3),
+.table-auteurs td:nth-child(3) {
+  width: 24%;
+}
+
+.table-auteurs th:nth-child(4),
+.table-auteurs td:nth-child(4) {
+  width: 8%;
+}
+
+.table-auteurs td input[type="text"] {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.table-auteurs th:nth-child(3),
+.table-auteurs td:nth-child(3),
+.table-auteurs th:nth-child(4),
+.table-auteurs td:nth-child(4) {
+  padding: 4px;
+}
 
 .affichageRez {display: none;} /* caché au départ */
 
@@ -274,9 +304,16 @@ th:nth-child(4) {
  /* .col2 { border-left: 2px solid #0078D7; padding-left: 16px; margin-left: 8px; } */
  /* .col1 { border-top: 2px solid #0078D7; // ligne en haut  */
     /* padding-left: 16px; margin-left: 8px; } */
-  .col2 { /*border-left: 2px solid #0078D7;  ligne à gauche */  
-    /* border-top: 2px solid #0078D7; /* ligne en haut */  
-     padding-left: 16px; margin-left: 16px; padding-top: 16px;} */
+  .col1,
+  .col2 {
+    min-width: 0;
+  }
+
+  .col2 {
+    border-left: 1px solid #0078D7;
+    padding-left: 16px;
+    padding-top: 16px;
+  }
 /* .bouton-grand { font-size: 1.2rem; font-weight: bold; padding: 10px 20px; } */
 
 /* p { font-size: 1.5em; /* agrandit la police */  */
@@ -303,18 +340,36 @@ th:nth-child(4) {
 
 .form-flex {
   display: flex;
+  flex-wrap: wrap;
   gap: 20px;
 }
 
 .form-flex > div {
-  flex: 1; /* chaque bloc prend la moitié */
-  flex: 0 0 auto; /* empêche l’expansion */
+  flex: 1 1 150px;
+  min-width: 0;
 }
 
 /* ✅ Responsive */
 @media (max-width: 600px) {
   .form-flex {
     flex-direction: column; /* empile les blocs */
+  }
+}
+
+@media (max-width: 700px) {
+  .container {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .col2 {
+    border-left: 0;
+    border-top: 1px solid #0078D7;
+    padding-left: 0;
+  }
+
+  .table-auteurs th,
+  .table-auteurs td {
+    padding: 4px;
   }
 }
 
@@ -328,7 +383,17 @@ th:nth-child(4) {
 
 /* pour toggle references */
 
+.options-followup {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 1.5cm;
+}
+
 .bloc-typeRef {
+  flex: 1 1 0;
+  min-width: 0;
   border: 1px solid #ccc;
   padding: 10px;
   max-width: 600px;
@@ -373,9 +438,9 @@ width: 100%;
 /*  DÉBUT affichage licence GNU */
 /* Bouton discret fixé en bas à droite */
 .apropos-btn {  
-  position: absolute;/* plus gros */
-  bottom: 15px;
-  right: 20px;
+  position: static;
+  float: none;
+  margin: 0;
   font-size: 0.9em;
   color: #0066cc;
   background: none;
@@ -641,8 +706,8 @@ select {
     const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     let boutonActif = 1; //1=ajustee, 2=adaptee-tab1, 3=adaptee-tab3, 4=ajuteee
 
-    const remplirTextBrut = "Remplir les champs du formulaire pour g&#233;n&#233;rer un libell&#233; d'attribution CC conforme."
-    const remplirTexte2 = "Remplir les champs des <strong>2 onglets du formulaire</strong> pour g&#233;n&#233;rer un libell&#233; d'attribution CC conforme."
+    const remplirTextBrut = "Remplir les champs du formulaire de gauche pour g&#233;n&#233;rer un libell&#233; d'attribution Creative Commons ainsi qu'une r&#233;f&#233;rence APA conformes."
+    const remplirTexte2 = "Remplir les champs des <strong>2 onglets du formulaire</strong> pour g&#233;n&#233;rer un libell&#233; d'attribution Creative Commons ainsi qu'une r&#233;f&#233;rence APA conformes."
 
    
     //FONCTIONS DES 3 OPTIONS
@@ -650,7 +715,7 @@ select {
 function afficherEncadre() {
     document.querySelector('.container').style.display = 'grid';
     document.getElementById('generer').style.display = 'flex'; ;
-    document.getElementById('remplir').style.display = 'flex'; ;
+    document.getElementById('remplir').style.display = 'block';
 }
 
 function fonctionOriginale() {
@@ -1312,7 +1377,7 @@ function openTab(LeTab, btn) {
 <body>
  
   <div class="page-header">
-    <h1>Générateur d'attribution et de citation d'une &#339;uvre</h1>
+    <h1>Générateur d'attribution CC et de citation APA d'une &#339;uvre</h1>
     <span class="header-link">Aussi disponible : <br>
       <a href="https://claudepotvin.github.io/selectcc/" target="_blank" rel="noopener noreferrer">Sélecteur de licences Creative Commons</a>
     </span>
@@ -1391,7 +1456,7 @@ window.addEventListener("DOMContentLoaded", () => {
       <button id="btn2" data-tab="tab2" onclick="openTab('tab2', this)">Infos sur l'oeuvre d'origine</button>
     </div>
 
-<span class="quote" id="remplir" >Remplir les champs du formulaire pour g&#233;n&#233;rer un libell&#233; d'attribution CC conforme.
+<span class="quote" id="remplir" >Remplir les champs du formulaire de gauche pour g&#233;n&#233;rer un libell&#233; d'attribution Creative Commons ainsi qu'une référence APA conformes.
 </span>
 <span class="droite" id="generer">
 <button class="bouton-grand" id="btn_generer"  onclick="AfficherAttribCit()";>Générer</button>
@@ -1824,8 +1889,7 @@ document.getElementById("dateEvenement").addEventListener("change", function () 
 </div>
 
 
-<p></p><p></p>
-<div style="margin-top: 300px;"></div>
+<div class="options-followup">
 <div class="bloc-typeRef">
   <div class="headerRef">
     <div class="title-out">Références et compléments</div>
@@ -1844,7 +1908,6 @@ document.getElementById("dateEvenement").addEventListener("change", function () 
     </ul>
   </div>
 </div>
-
 
 <div><!-- Bouton discret -->
 <button id="aproposBtn" class="apropos-btn">À propos</button>
@@ -1876,6 +1939,8 @@ Pour des raisons légales, cette licence n'est pour le moment disponible
 qu'en anglais.
     </pre>
   </div>
+</div>
+
 </div>
 
 </div>
