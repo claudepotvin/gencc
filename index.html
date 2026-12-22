@@ -1,8 +1,8 @@
 
 <!DOCTYPE html>
 <!-- GÉNÉRATEUR D'ATTRIBUTION DE LICENCES CREATIVE COMMONS ET GÉNÉRATEUR DE CITATIONS APA
-v beta-i - 2026.12.08
-Copyright (C) 2026, 8 déc. - Claude Potvin (https://www.linkedin.com/in/claude-potvin-b506a471/)
+v beta-j  - 2026.12.22
+Copyright (C) 2026, 22 déc. - Claude Potvin (https://www.linkedin.com/in/claude-potvin-b506a471/)
 # Assistance à la programmation réalisée avec un robot conversationnel (Microsoft Copilot)
 Lien fonctionnel : https://claudepotvin.github.io/gencc/
 Sources : https://github.com/claudepotvin/gencc 
@@ -19,7 +19,7 @@ Vérifie l'adéquation de la licence d'une oeuvre adaptée.
 
 *******************************************************
 LICENCE
-Copyright (C) 2026, Dec. 8 - Claude Potvin (https://www.linkedin.com/in/claude-potvin-b506a471/)
+Copyright (C) 2026, Dec. 22 - Claude Potvin (https://www.linkedin.com/in/claude-potvin-b506a471/)
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -380,6 +380,11 @@ th:nth-child(4) {
 .adroite {
         display: flex;
         text-align: right;}
+.attribution-copy-buttons {
+        justify-content: flex-end;
+        gap: 8px;}
+.attribution-copy-buttons .bouton-moyen {
+        margin-left: 0;}
 
 /* pour toggle references */
 
@@ -477,6 +482,10 @@ width: 100%;
   border: 1px solid #ccc;
   vertical-align: middle;
   padding: 10px;
+}
+
+#CitBloc .cc-table td {
+  text-align: left;
 }
 
 /* Colonne 1 : largeur auto selon l’image */
@@ -1041,8 +1050,25 @@ function FormValider(z) {
 }
 
 
- //fonctions de GÉNÉRATION
+function masquerBoutonsCopier() {
+  ["btnCopierTexteSeul", "btnCopier1", "btnCopier2"].forEach(id => {
+    const button = document.getElementById(id);
+    if (button) {
+      button.style.display = "none";
+    }
+  });
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".tab-content").forEach(tab => {
+    tab.addEventListener("input", masquerBoutonsCopier);
+    tab.addEventListener("change", masquerBoutonsCopier);
+  });
+});
+
+//fonctions de GÉNÉRATION
 function AfficherAttribCit() {//oeuvre 1
+    masquerBoutonsCopier();
     //alert("coucou")   ;
     afficherDate();
    // const lic_nouv = nettoyerLicence("choix_lic");
@@ -1056,7 +1082,7 @@ const z=zone();
       //alert (z);
         case "1":
           //alert("cou");
-            if (FormValider(1));updateOutput();
+            if (FormValider(1)) updateOutput();
             break;
         case "2": 
           //alert("cou");
@@ -1072,7 +1098,7 @@ const z=zone();
             }
             break;
         case "4":
-            if (FormValider(4));updateOutput();
+            if (FormValider(4)) updateOutput();
             break;
         default:
             // code if none of the cases match
@@ -1446,6 +1472,7 @@ function updateOutput() {//oeuvre 1
     AjouteSaufException();
        
     //Affiche boutons  "Copier"
+    document.getElementById('btnCopierTexteSeul').style.display = 'block';
     document.getElementById('btnCopier1').style.display = 'block';
     document.getElementById('btnCopier2').style.display = 'block';
    // updateURLTitreCitation();
@@ -1516,8 +1543,12 @@ function openTab(LeTab, btn) {
  async function copierDansClipboard(id) {
   const el = document.getElementById(id);
   if (el) {
-    let html = el.innerHTML;   // récupère tout le HTML interne (avec liens)
-    let text = el.textContent; // version brute
+    const copyEl = el.cloneNode(true);
+    if (id === "Attributions") {
+      copyEl.querySelectorAll("#Note_irrevoc, #par").forEach(element => element.remove());
+    }
+    let html = copyEl.innerHTML;   // récupère tout le HTML interne (avec liens)
+    let text = copyEl.textContent; // version brute
 
 // 🔧 Normalisation : remplacer &nbsp; par un espace simple
     html = html.replace(/&nbsp;/g, " ");
@@ -1534,6 +1565,27 @@ function openTab(LeTab, btn) {
     } catch (err) {
       console.error("Erreur de copie :", err);
     }
+  }
+}
+
+async function copierTexteSeul(id) {
+  const el = document.getElementById(id);
+  if (!el) {
+    throw new Error(`Élément introuvable pour la copie : ${id}`);
+  }
+  let text = el.innerText;
+  if (id === "Attributions") {
+    const warning = el.querySelector("#Note_irrevoc");
+    if (warning) {
+      text = text.replace(warning.innerText, "");
+    }
+  }
+  text = text.replace(/\u00A0/g, " ").replace(/\s+/g, " ").trim();
+  try {
+    await navigator.clipboard.writeText(text);
+    alert("Texte copié !");
+  } catch (err) {
+    console.error("Erreur de copie du texte :", err);
   }
 }
 
@@ -2025,7 +2077,8 @@ document.getElementById("dateEvenement").addEventListener("change", function () 
                 
         </div> 
         <!-- <br> -->
-<div class="adroite">
+<div class="adroite attribution-copy-buttons">
+<button id="btnCopierTexteSeul" class="bouton-moyen" onclick="copierTexteSeul('Attributions')">Copier texte seul</button>
 <button id="btnCopier1" class="bouton-moyen" onclick="AfficherAttribCit;copierDansClipboard('Attributions')";>Copier</button>
 </div>
    <!--  ********************************************************** -->
@@ -2087,7 +2140,7 @@ document.getElementById("dateEvenement").addEventListener("change", function () 
     <span id="closeModal" class="close">&times;</span>
     <h2>Licence GNU GPLv3</h2>
     <pre>
-Copyright (C) 2026, Dec. 8 - Claude Potvin (https://www.linkedin.com/in/claude-potvin-b506a471/)
+Copyright (C) 2026, Dec. 22 - Claude Potvin (https://www.linkedin.com/in/claude-potvin-b506a471/)
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
